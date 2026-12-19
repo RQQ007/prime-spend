@@ -7,7 +7,7 @@ struct PurchaseEditor: View {
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
-    @AppStorage(Keys.currency) private var currency = AppCurrency.rub.rawValue
+    @AppStorage(Keys.currency) private var currency = AppCurrency.kzt.rawValue
     @Query(sort: \Purchase.date, order: .reverse) private var all: [Purchase]
 
     @State private var input = ""
@@ -135,7 +135,7 @@ struct PurchaseEditor: View {
     // MARK: - Логика
 
     private var display: String {
-        let symbol = AppCurrency(rawValue: currency)?.symbol ?? "₽"
+        let symbol = AppCurrency(rawValue: currency)?.symbol ?? "₸"
         guard !input.isEmpty else { return "0 \(symbol)" }
         let parts = input.split(separator: ",", omittingEmptySubsequences: false)
         let integer = Int(parts.first ?? "") ?? 0

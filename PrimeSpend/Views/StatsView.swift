@@ -24,7 +24,7 @@ enum StatsRange: Int, CaseIterable, Identifiable {
 
 struct StatsView: View {
     @Query(sort: \Purchase.date) private var purchases: [Purchase]
-    @AppStorage(Keys.currency) private var currency = AppCurrency.rub.rawValue
+    @AppStorage(Keys.currency) private var currency = AppCurrency.kzt.rawValue
     @AppStorage(Keys.budget) private var budget: Double = 0
 
     @State private var range: StatsRange = .months3

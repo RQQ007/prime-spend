@@ -7,7 +7,7 @@ struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @Query(sort: \Purchase.date) private var purchases: [Purchase]
-    @AppStorage(Keys.currency) private var currency = AppCurrency.rub.rawValue
+    @AppStorage(Keys.currency) private var currency = AppCurrency.kzt.rawValue
     @AppStorage(Keys.budget) private var budget: Double = 0
 
     @State private var confirmWipe = false
@@ -30,7 +30,7 @@ struct SettingsSheet: View {
                         TextField("0", value: $budget, format: .number.locale(Money.locale))
                             .keyboardType(.numberPad)
                             .monospacedDigit()
-                        Text(AppCurrency(rawValue: currency)?.symbol ?? "₽")
+                        Text(AppCurrency(rawValue: currency)?.symbol ?? "₸")
                             .foregroundStyle(Palette.mist)
                     }
                 } header: {

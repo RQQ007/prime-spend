@@ -234,7 +234,7 @@ const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 
 const S = {
   purchases: read(KEY, []),
-  settings: Object.assign({ currency: 'RUB', budget: 0 }, read(SKEY, {})),
+  settings: Object.assign({ currency: 'KZT', budget: 0 }, read(SKEY, {})),
   tab: 'week',
   range: 13,
   sel: null,
@@ -312,9 +312,9 @@ function months(n) {
 }
 
 /* ---------- деньги и текст ---------- */
-const SYMBOLS = { RUB: '₽', USD: '$', EUR: '€', KZT: '₸', BYN: 'Br', UAH: '₴' };
-const NAMES = { RUB: 'Российский рубль', USD: 'Доллар США', EUR: 'Евро', KZT: 'Казахстанский тенге', BYN: 'Белорусский рубль', UAH: 'Гривна' };
-const sym = () => SYMBOLS[S.settings.currency] || '₽';
+const SYMBOLS = { KZT: '₸', RUB: '₽', USD: '$', EUR: '€', BYN: 'Br', UAH: '₴' };
+const NAMES = { KZT: 'Казахстанский тенге', RUB: 'Российский рубль', USD: 'Доллар США', EUR: 'Евро', BYN: 'Белорусский рубль', UAH: 'Гривна' };
+const sym = () => SYMBOLS[S.settings.currency] || '₸';
 const group = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 const group2 = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
 const money = (v, frac) => `${(frac ? group2 : group).format(v)} ${sym()}`;

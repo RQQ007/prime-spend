@@ -6,10 +6,10 @@ enum Keys {
 }
 
 enum AppCurrency: String, CaseIterable, Identifiable {
+    case kzt = "KZT"
     case rub = "RUB"
     case usd = "USD"
     case eur = "EUR"
-    case kzt = "KZT"
     case byn = "BYN"
     case uah = "UAH"
 

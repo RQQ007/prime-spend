@@ -4,7 +4,7 @@ import SwiftData
 struct HistoryView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \Purchase.date, order: .reverse) private var purchases: [Purchase]
-    @AppStorage(Keys.currency) private var currency = AppCurrency.rub.rawValue
+    @AppStorage(Keys.currency) private var currency = AppCurrency.kzt.rawValue
 
     @State private var editor: EditorTarget?
 
