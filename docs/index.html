@@ -172,7 +172,7 @@ body.sheet-open .dock{transform:translateY(30px) scale(.96);opacity:0}
 .ghost-icon svg{width:56px;height:56px}
 
 /* вход экрана */
-.rise{animation:rise .75s var(--spring) both;animation-delay:calc(var(--i,0) * 55ms)}
+.rise{animation:rise .75s var(--spring) backwards;animation-delay:calc(var(--i,0) * 55ms)}
 @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 
 /* ===== шторка ===== */
@@ -199,13 +199,13 @@ body.sheet-open .dock{transform:translateY(30px) scale(.96);opacity:0}
 .shead .ghost{width:42px}
 .shead b{font-size:17px;font-weight:600}
 .icon-btn.danger{color:var(--warn)}
-.sheet .stagger{animation:rise .7s var(--spring) both;animation-delay:calc(120ms + var(--i,0) * 45ms)}
+.sheet .stagger{animation:rise .7s var(--spring) backwards;animation-delay:calc(120ms + var(--i,0) * 45ms)}
 
 .date-pill{position:relative;height:42px;border-radius:99px;padding:0 16px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--snow)}
 .date-pill svg{width:17px;height:17px;color:var(--silver)}
 .date-pill input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 
-.amount-wrap{display:flex;justify-content:center;align-items:baseline;gap:10px;margin-top:34px;flex:none}
+.amount-wrap{display:flex;justify-content:center;align-items:baseline;gap:10px;margin-top:18px;flex:none}
 .amount{font-size:76px;font-weight:600;letter-spacing:-.04em;transition:color .4s var(--soft)}
 .amount.zero{color:rgba(255,255,255,.22)}
 .amount-wrap .cur{font-size:34px;font-weight:500;color:var(--mist);transition:color .4s}
@@ -752,6 +752,7 @@ function initRuler() {
     const span = samples.length > 1 ? samples[samples.length - 1][0] - samples[0][0] : 0;
     const dist = samples.reduce((a, s) => a + s[1], 0);
     R.vel = span > 0 ? dist / span * 16.7 : 0;
+    R.vel = Math.max(-R.step * 45, Math.min(R.step * 45, R.vel));
     momentum();
   };
 }
@@ -844,6 +845,7 @@ function openEditor(id) {
       <label class="date-pill glass">${I.cal}<span id="dateText"></span><input type="date" id="fDate" value="${S.editor.date}"></label>
       ${p ? `<button class="icon-btn glass press danger" data-action="delete" aria-label="Удалить">${I.trash}</button>` : '<span class="ghost"></span>'}
     </div>
+    <div class="grow-sp" style="flex:.5"></div>
     <div class="amount-wrap" id="amtWrap"><span class="amount odo" id="amt"></span><span class="cur">${sym()}</span></div>
     <div class="ruler" id="ruler"><canvas></canvas><div class="needle"></div></div>
     <input class="note glass" id="fNote" placeholder="Заметка" value="${esc(S.editor.note)}" autocomplete="off" enterkeyhint="done">
