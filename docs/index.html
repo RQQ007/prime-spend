@@ -435,8 +435,10 @@ function buildOdo(el, str, instant) {
   for (let i = 0; i < chars.length; i++) {
     const ch = chars[i], dig = /\d/.test(ch), t = dig ? 'd' : ch;
     let s = slots[i];
+    if (s && dig && s.dataset.t === 'd') s._d = ch;
     if (!s || s.dataset.t !== t) {
       const n = mkSlot(ch);
+      n._d = ch;
       if (s) s.replaceWith(n);
       else {
         el.querySelectorAll('.out').forEach(x => x.remove());
@@ -445,14 +447,14 @@ function buildOdo(el, str, instant) {
           n.classList.add('in');
           requestAnimationFrame(() => requestAnimationFrame(() => {
             n.classList.remove('in');
-            if (dig) n.firstChild.style.transform = `translateY(${-ch * 10}%)`;
+            if (dig) n.firstChild.style.transform = `translateY(${-n._d * 10}%)`;
           }));
           slots[i] = n; continue;
         }
       }
       slots[i] = s = n;
       if (dig && !instant) { // замена: сначала 0, затем прокрутка
-        requestAnimationFrame(() => requestAnimationFrame(() => { n.firstChild.style.transform = `translateY(${-ch * 10}%)`; }));
+        requestAnimationFrame(() => requestAnimationFrame(() => { n.firstChild.style.transform = `translateY(${-n._d * 10}%)`; }));
         continue;
       }
     }
