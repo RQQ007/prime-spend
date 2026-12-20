@@ -1,5 +1,5 @@
 // Офлайн-кэш: приложение открывается без интернета.
-const CACHE = 'prime-spend-v10';
+const CACHE = 'prime-spend-v11';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './styles/tokens.css', './styles/app.css',
   './js/main.js', './js/util.js', './js/store.js', './js/stats.js', './js/odo.js', './js/home.js', './js/add.js', './js/settings.js',
   './fonts/plex-400-cyrillic.woff2', './fonts/plex-400-latin.woff2', './fonts/plex-500-cyrillic.woff2', './fonts/plex-500-latin.woff2',

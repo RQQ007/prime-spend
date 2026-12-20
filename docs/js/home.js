@@ -32,7 +32,7 @@ export function renderStats(newId) {
   </div>
   ${bl.length ? `<section class="table ${cls}" style="--i:4">
     <div class="t-title"><h3>По 4 недели</h3></div>
-    <div class="t-head"><span>Период</span><span>Чеков</span><span>Сумма</span><span>Δ</span></div>
+    <div class="t-head"><span>Период</span><span>Чеки</span><span>Сумма</span><span>Δ</span></div>
     ${bl.map(b => `<div class="t-block${b.cur ? ' cur' : ''}${open.has(b.key) ? ' open' : ''}${b.key === newBlock ? ' flash' : ''}" data-key="${b.key}">
       <button class="t-row" data-action="block" data-k="${b.key}">
         <span class="p num">${I.chev.replace('<svg ', '<svg class="ch" ')}<span>${fmtN.format(b.start)} – ${fmtN.format(b.end)}</span>${b.start.getFullYear() !== today().getFullYear() ? `<small>${b.start.getFullYear()}</small>` : ''}</span>
