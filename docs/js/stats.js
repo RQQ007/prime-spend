@@ -15,7 +15,7 @@ function blocks(ps) {
   const earliest = ps.length ? ps.reduce((m, p) => p.date < m ? p.date : m, ps[0].date) : '0000-00-00';
   for (let k = 0; k < 80; k++) {
     const start = addDays(curWeek, -7 * (4 * k + 3)), end = addDays(start, 27);
-    if (k > 0 && ymd(end) < earliest) break;
+    if (k > 0 && (!ps.length || ymd(end) < earliest)) break;
     const items = ps.filter(p => p.date >= ymd(start) && p.date <= ymd(end))
       .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
     list.push({ key: ymd(start), start, end, items, total: items.reduce((a, p) => a + p.amount, 0), cur: k === 0 });
