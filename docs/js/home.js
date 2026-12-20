@@ -8,7 +8,7 @@ let armed = null, first = true;
 
 export function renderHome() {
   document.getElementById('app').innerHTML = `
-  <header class="top rise" style="--i:0"><h1>Траты</h1><button class="icon-btn press" data-action="settings" aria-label="Настройки">${I.sliders}</button></header>
+  <header class="top rise" style="--i:0"><div class="brand"><small>PRIME</small><h1>Траты</h1></div><button class="icon-btn press" data-action="settings" aria-label="Настройки">${I.sliders}</button></header>
   <div id="stats"></div>`;
   renderStats();
 }
@@ -19,9 +19,8 @@ export function renderStats(newId) {
   const cls = first ? 'rise' : '';
   document.getElementById('stats').innerHTML = `
   <section class="hero ${cls}" style="--i:1">
-    <div class="lbl">Всего</div>
+    <div class="hero-top"><div class="lbl">Всего</div>${st.count ? `<span class="pill"><i></i>${st.count} ${plural(st.count, ['покупка', 'покупки', 'покупок'])}</span>` : ''}</div>
     <div class="total"><span class="odo" id="stTotal"></span><span class="cur">${s}</span></div>
-    <div class="cap">${st.count ? `${st.count} ${plural(st.count, ['покупка', 'покупки', 'покупок'])}` : ''}</div>
   </section>
   <div class="tiles">
     <div class="tile ${cls}" style="--i:2"><div class="lbl">Средний чек</div>
