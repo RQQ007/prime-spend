@@ -284,6 +284,7 @@ const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.g
 const fmtDM = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
 const fmtD = new Intl.DateTimeFormat('ru-RU', { day: 'numeric' });
 const fmtWD = new Intl.DateTimeFormat('ru-RU', { weekday: 'short' });
+const fmtN = new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: '2-digit' });
 const dm = d => fmtDM.format(d).replace('.', '');
 const range = (a, b) => a.getMonth() === b.getMonth() ? `${fmtD.format(a)} – ${dm(b)}` : `${dm(a)} – ${dm(b)}`;
 S.date = ymd(today());
@@ -671,7 +672,7 @@ function renderStats() {
     <div class="t-head"><span>Период</span><span>Чеков</span><span>Сумма</span><span></span></div>
     ${bl.map(b => `<div class="t-block${b.cur ? ' cur' : ''}${S.open.has(b.key) ? ' open' : ''}${b.key === newBlock ? ' flash' : ''}" data-key="${b.key}">
       <button class="t-row" data-action="block" data-k="${b.key}">
-        <span class="p">${range(b.start, b.end)}<small>${b.start.getFullYear() !== today().getFullYear() ? b.start.getFullYear() : ''}</small></span>
+        <span class="p num">${fmtN.format(b.start)} – ${fmtN.format(b.end)}<small>${b.start.getFullYear() !== today().getFullYear() ? b.start.getFullYear() : ''}</small></span>
         <span class="c num">${b.items.length || '—'}</span>
         <span class="s"><span class="odo" id="bt_${b.key}"></span></span>
         <svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
