@@ -138,7 +138,7 @@ body.sheet-open main{transform:scale(.93);filter:brightness(.55) saturate(.8);po
 .chev svg{width:22px;height:22px;color:var(--silver);opacity:.15;animation:chev 2.2s var(--soft) infinite}
 .chev svg:nth-child(2){animation-delay:.18s}.chev svg:nth-child(3){animation-delay:.36s}
 @keyframes chev{0%,100%{opacity:.12;transform:translateX(0)}35%{opacity:.75;transform:translateX(4px)}}
-.slider.off .chev{opacity:0}
+.slider.off .chev{opacity:0!important}
 .knob{position:absolute;left:5px;top:5px;width:56px;height:56px;will-change:transform}
 .slider.release .knob{transition:transform .75s var(--bounce)}
 .knob-body{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
@@ -161,7 +161,7 @@ body.sheet-open main{transform:scale(.93);filter:brightness(.55) saturate(.8);po
 .slider.done .k-go{opacity:0;transform:scale(.4)}
 .slider.done .k-ok{opacity:1;transform:none}
 .slider.done .k-ok path{stroke-dashoffset:0}
-.slider.done .chev{opacity:0}
+.slider.done .chev{opacity:0!important}
 .slider.nudge .knob{animation:nudge .7s var(--bounce)}
 @keyframes nudge{30%{transform:translateX(26px)}}
 
@@ -181,14 +181,14 @@ body.sheet-open main{transform:scale(.93);filter:brightness(.55) saturate(.8);po
 .table{border-radius:28px;margin-top:12px;padding:6px 0 4px;overflow:hidden}
 .t-title{display:flex;justify-content:space-between;align-items:baseline;padding:12px 20px 10px}
 .t-title h3{margin:0;font-size:17px;font-weight:600}
-.t-head,.t-row{display:grid;grid-template-columns:1fr 64px 112px 18px;align-items:center;gap:8px;padding:0 20px}
+.t-head,.t-row{display:grid;grid-template-columns:1fr 46px 104px 16px;align-items:center;gap:8px;padding:0 20px}
 .t-head{font-size:11px;font-weight:600;color:var(--mist);letter-spacing:.04em;text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.07)}
 .t-head span:nth-child(2),.t-head span:nth-child(3),.t-row .c,.t-row .s{text-align:right}
 .t-block{border-bottom:1px solid rgba(255,255,255,.06)}
 .t-block:last-child{border-bottom:0}
 .t-row{min-height:54px;width:100%;text-align:left;transition:background .3s var(--soft)}
 .t-row:active{background:rgba(255,255,255,.04)}
-.t-row .p{font-size:15px;font-weight:500}
+.t-row .p{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t-row .p small{display:block;font-size:11px;color:var(--mist);font-weight:400;margin-top:2px}
 .t-row .c{font-size:14px;color:var(--mist)}
 .t-row .s{font-size:16px;font-weight:600;display:flex;justify-content:flex-end}
